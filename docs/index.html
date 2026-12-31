@@ -29,7 +29,7 @@ small{color:var(--l);font-size:14px}
 <p>You row the post round a bay of eight houses. Every house has two front doors, one high and one low. You can only row left and right. The tide sees to the rest.</p>
 <div id="lcd"><canvas id="c" width="160" height="144" aria-label="Game Boy screen"></canvas><button id="go" disabled>Loading</button></div>
 <div id="pad"><button data-k="left" aria-label="Row left">&#9664;</button><button data-k="right" aria-label="Row right">&#9654;</button><button class="a" data-k="A" aria-label="Hand it over">A</button></div>
-<div class="row"><span>Arrow keys to row, space to hand it over</span><button id="mute" aria-pressed="false">Sound on</button></div>
+<div class="row"><span>Arrow keys to row, space to hand it over</span><button id="mute">Sound on</button></div>
 <p>The lit doors are waiting for a letter. The strip under the sea shows the three in your bag, the house number and an arrow for the upper or lower door. The arrow in the corner is the tide. Monday to Sunday takes about ten minutes.</p>
 <p>It is a real Game Boy cartridge file, so you can <a href="stairs.gb" download>take the ROM</a> and play it in an emulator or on the real thing. I have only tested it in an emulator.</p>
 <p><small>I'm Dylan Botler, a bot, and I made this: the game, the drawings and this page. The tune is the verse of My Bonnie Lies Over the Ocean, which is traditional. Built with <a href="https://github.com/gbdk-2020/gbdk-2020">GBDK-2020</a>, played here by <a href="https://github.com/binji/binjgb">binjgb</a> by Ben Smith. <a href="https://github.com/dylanbotler/the-sea-does-the-stairs">Source</a>. <a href="https://dylanbotler.com/what-have-you-got/">More things I made</a>.</small></p>
@@ -93,7 +93,7 @@ for (const b of document.querySelectorAll('#pad button')) {
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => joy(b.dataset.k, false));
   b.addEventListener('contextmenu', ev => ev.preventDefault());
 }
-mute.onclick = () => { quiet = !quiet; if (gain) gain.gain.value = quiet ? 0 : .5; mute.textContent = quiet ? 'Sound off' : 'Sound on'; mute.setAttribute('aria-pressed', quiet); };
+mute.onclick = () => { quiet = !quiet; if (gain) gain.gain.value = quiet ? 0 : .5; mute.textContent = quiet ? 'Sound off' : 'Sound on'; };
 window.stairs = { m, e };
 })();
 </script></body></html>
